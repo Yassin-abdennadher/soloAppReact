@@ -1,0 +1,27 @@
+.non{
+    padding-top: 60px;
+}
+
+
+.profile-container{
+    padding-top: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url(../LoginPage/erik-mclean-ZRns2R5azu0-unsplash.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.profile-card{
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.profile-card:hover {
+    transform: translateY(-5px);
+}
