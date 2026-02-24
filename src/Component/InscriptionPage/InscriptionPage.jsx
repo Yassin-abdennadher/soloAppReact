@@ -6,6 +6,7 @@ import axios from 'axios';
 const InscriptionPage = () => {
     const [InscEmail, setInscEmail] = useState('');
     const [InscPwd, setInscPwd] = useState('');
+    const [confPas, setConfPas] = useState('');
     const [Prenom, setPrenom] = useState('');
     const [Nom, setNom] = useState('');
     const [age, setAge] = useState('');
@@ -13,27 +14,41 @@ const InscriptionPage = () => {
     const [location, setLocation] = useState('');
     const [profession, setProfession] = useState('');
     const [bio, setBio] = useState('');
-    const [newId,setNewId] = useState(10);
+    const [newId, setNewId] = useState(null);
+    const [showPassword, setShowPassword] = useState(false);
     const navigate = useNavigate();
+
+    const toggleShowPassword = () => {
+        setShowPassword(!showPassword);
+    }
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        setNewId(prev => prev + 10);
-        console.log(newId)
-        axios.post('http://localhost:3010/users', {
-            "id":newId,
-            "firstName": Prenom,
-            "lastName": Nom,
-            "age": age,
-            "phone": phone,
-            "email": InscEmail,
-            "password": InscPwd,
-            "location": location,
-            "profession": profession,
-            "bio": bio,
+        if (InscPwd === confPas) {
+            const tempId = Math.floor(Math.random() * 10000) + 1;
+            setNewId(tempId);
+            console.log(tempId)
+            axios.post('http://localhost:3010/users', {
+                "id": tempId,
+                "firstName": Prenom,
+                "lastName": Nom,
+                "age": age,
+                "phone": phone,
+                "email": InscEmail,
+                "password": InscPwd,
+                "location": location,
+                "profession": profession,
+                "bio": bio,
+            }
+            )
+            navigate("/Login");
+        } else {
+            const inpPwd = document.getElementById('confirmInputPassword');
+            inpPwd.style.border = ('1px solid red');
+            inpPwd.addEventListener('change', () => {
+                inpPwd.style.border = ('1px solid black');
+            })
         }
-        )
-        navigate("/Login");
     }
     return (
         <div className='Inscription'>
@@ -46,6 +61,12 @@ const InscriptionPage = () => {
                         </div>
                         <div className="card-body">
                             <form>
+                                <div 
+                                    className='container-fleche'
+                                    onClick={()=>navigate("/Login")}
+                                >
+                                    <i className="fa-solid fa-arrow-left fleche"></i>
+                                </div>
                                 <div className="row mb-3">
                                     <div className='col-6'>
                                         <label htmlFor="nom" className="form-label">nom</label>
@@ -137,30 +158,48 @@ const InscriptionPage = () => {
                                     </div>
                                 </div>
                                 <div className="mb-3">
-                                    <label htmlFor="exampleInputPassword1" className="form-label">Password</label>
-                                    <input
-                                        type="password"
-                                        className="form-control"
-                                        id="exampleInputPassword1"
-                                        onChange={(e) => setInscPwd(e.target.value)}
-                                        value={InscPwd}
-                                        required
-                                    />
+                                    <label htmlFor="inputPassword1" className="form-label">Password</label>
+                                    <div className='input-group'>
+                                        <input
+                                            type={showPassword?"text":"password"}
+                                            className="form-control"
+                                            id="inputPassword1"
+                                            onChange={(e) => setInscPwd(e.target.value)}
+                                            value={InscPwd}
+                                            required
+                                        />
+                                        <span
+                                            className='input-group-text password-toggle'
+                                            onClick={toggleShowPassword}
+                                        >
+                                            {<i className={`fa-solid ${showPassword? "fa-eye":"fa-eye-slash"}`}></i>}
+                                        </span>
+
+                                    </div>
                                 </div>
                                 <div className="mb-3">
-                                    <label htmlFor="confirmInputPassword1" className="form-label">Confirm Password</label>
-                                    <input
-                                        type="password"
-                                        className="form-control"
-                                        id="confirmInputPassword1"
-                                    />
+                                    <label htmlFor="confirmInputPassword" className="form-label">Confirm Password</label>
+                                    <div className='input-group'>
+                                        <input
+                                            type={showPassword?"text":"password"}
+                                            className="form-control"
+                                            id="confirmInputPassword"
+                                            onChange={(e) => setConfPas(e.target.value)}
+                                            value={confPas}
+                                        />
+                                        <span
+                                            className='input-group-text password-toggle'
+                                            onClick={toggleShowPassword}
+                                        >
+                                            {<i className={`fa-solid ${showPassword? "fa-eye":"fa-eye-slash"}`}></i>}
+                                        </span>
+                                    </div>
                                 </div>
                                 <div className="mb-3">
                                     <label htmlFor="bio" className="form-label">Bio</label>
                                     <textarea
                                         className="form-control"
                                         id="bio"
-                                        
                                         onChange={(e) => setBio(e.target.value)}
                                         value={bio}
                                         required

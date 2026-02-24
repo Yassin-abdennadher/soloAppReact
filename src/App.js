@@ -16,7 +16,7 @@ function App() {
       <BrowserRouter>
         <div className="App">
           {isLogged && (
-            <nav className="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+            <nav className="navbar navbar-expand-lg navbar-light bg-light fixed-top bg-transparent">
               <div className="container-fluid">
                 <Link className="navbar-brand" href="#">
                   <i className="fa-solid fa-car me-2"></i>

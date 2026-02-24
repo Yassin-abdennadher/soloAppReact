@@ -1,49 +1,55 @@
 import { useContext, useEffect, useState } from 'react';
 import './LoginPage.css';
 import { useNavigate } from 'react-router-dom';
-import {logged } from '../../Hooks/CustomHooks';
+import { logged } from '../../Hooks/CustomHooks';
 import axios from 'axios';
 
 const LoginPage = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [usersData,setUsersData]=useState([]);
+    const [usersData, setUsersData] = useState([]);
     const { isLogged, setIsLogged } = useContext(logged);
-    const {currentUser,setCurrentUser}=useContext(logged);
+    const { currentUser, setCurrentUser } = useContext(logged);
+    const [showPassword, setShowPassword] = useState(false);
     const navigate = useNavigate();
 
-    const fetchUsers= async () =>{
-        try{
-            const response= await axios.get("http://localhost:3010/users");
+    const toggleShowPassword = () => {
+        setShowPassword(!showPassword);
+    }
+
+    const fetchUsers = async () => {
+        try {
+            const response = await axios.get("http://localhost:3010/users");
             setUsersData(response.data);
-        }catch(e){
+        } catch (e) {
             console.error(e);
         }
     }
 
-    useEffect(()=>{
+    useEffect(() => {
         fetchUsers()
-    },[])
+    }, [])
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        const user=usersData.find(user=> user.email===email && user.password===password);
-        if(user){
+        const user = usersData.find(user => user.email === email && user.password === password);
+        if (user) {
             setIsLogged(true);
+            // localStorage.setItem("connected","true");
             setCurrentUser(user);
             console.log(user)
-            console.log(email, password, isLogged,currentUser);
+            console.log(email, password, isLogged, currentUser);
             navigate('/Home');
-        }else{
+        } else {
             alert("email ou mot de passe incorrect");
         }
     }
 
-    const insc = (e)=>{
+    const insc = (e) => {
         e.preventDefault();
         navigate('/Inscription');
     }
-    
+
     return (
         <div className='login-container'>
             <div className='container'>
@@ -75,14 +81,22 @@ const LoginPage = () => {
                                 </div>
                                 <div className="mb-3">
                                     <label htmlFor="exampleInputPassword1" className="form-label">Password</label>
-                                    <input
-                                        type="password"
-                                        className="form-control"
-                                        id="exampleInputPassword1"
-                                        onChange={(e) => setPassword(e.target.value)}
-                                        value={password}
-                                        required
-                                    />
+                                    <div className='input-group'>
+                                        <input
+                                            type={showPassword?"text":"password"}
+                                            className="form-control"
+                                            id="exampleInputPassword1"
+                                            onChange={(e) => setPassword(e.target.value)}
+                                            value={password}
+                                            required
+                                        />
+                                        <span
+                                            className='input-group-text password-toggle'
+                                            onClick={toggleShowPassword}
+                                        >
+                                            {<i className={`fa-solid ${showPassword? "fa-eye":"fa-eye-slash"}`}></i>}
+                                        </span>
+                                    </div>
                                 </div>
                                 <div className="mb-3 form-check">
                                     <input
@@ -106,6 +120,7 @@ const LoginPage = () => {
                                         onClick={insc}
                                     >
                                         S'inscrire
+                                        <i className="ms-3 fa-solid fa-arrow-right"></i>
                                     </button>
                                 </div>
                             </form>

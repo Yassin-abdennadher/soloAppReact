@@ -1,9 +1,9 @@
-*{
+* {
     margin: 0;
     padding: 0;
 }
 
-.Inscription{
+.Inscription {
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -19,7 +19,7 @@
     height: 100%;
 }
 
-.cd{
+.cd {
     padding-top: 80px;
     padding-bottom: 80px;
     padding-left: 40px;
@@ -34,6 +34,21 @@
     margin-bottom: 10%;
 }
 
-.cd:hover{
+.cd:hover {
     transform: translateY(-5px);
 }
+
+.container-fleche {
+    position: absolute;
+    top: 9%;
+    padding: 5px;
+    border-radius: 5px;
+    background-color: rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.container-fleche:hover{
+    transform:scale(1.1);
+}
+
+
